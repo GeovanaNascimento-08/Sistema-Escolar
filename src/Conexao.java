@@ -8,7 +8,7 @@ public class Conexao {
             "jdbc:mysql://localhost:3306/teste";
 
     private static final String USUARIO = "root";
-    private static final String SENHA = "Geogeo.15@";
+    private static final String SENHA = "SUA_SENHA";
 
     public static Connection conectar() throws SQLException{
         return DriverManager.getConnection(URL, USUARIO, SENHA);
