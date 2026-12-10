@@ -1,8 +1,20 @@
 import java.util.ArrayList;
+import java.sql.*;
+import java.sql.SQLException;
+import java.util.Scanner;
 
 public class Principal {
 
     public static void main(String[] args){
+            Scanner scanner = new Scanner(System.in);
+
+            try {
+                Connection conexao = Conexao.conectar();
+                System.out.println("conexão bem sucedida ");
+            } catch (SQLException e) {
+                System.out.println("Erro ao conectar " + e.getMessage());
+            }
+
 
         //criando aluno presencial
        AlunoPresencial aluno1 = new AlunoPresencial(
@@ -24,7 +36,7 @@ public class Principal {
 
 
        AlunoEAD aluno5 = new AlunoEAD(
-            "Julia", 22, 1004, "Google Classroom"
+            "Julia", 22, 1005, "Google Classroom"
        );
         // criação dos objetos
 
@@ -71,17 +83,14 @@ public class Principal {
            } else if (aluno instanceof AlunoEAD) {
                AlunoEAD ead = (AlunoEAD) aluno;
                ead.apresentarPlataforma();
-           }
+          }
 
 
 
-            System.out.println("--------------");
+           System.out.println("--------------");
 
 
         }
-
-
-
 
 
 
